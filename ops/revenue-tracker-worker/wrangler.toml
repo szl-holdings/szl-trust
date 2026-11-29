@@ -6,7 +6,7 @@
 # Worker instead of replacing the live a11oy-owned szl-revenue-tracker.
 name = "szl-revenue-tracker-trust-candidate"
 main = "src/index.mjs"
-compatibility_date = "2026-08-31"
+compatibility_date = "2026-11-19"
 
 # No route, no custom domain, no workers.dev URL, no preview URLs: deploying
 # this Worker attaches it to nothing. The owner decides where (and whether) it
