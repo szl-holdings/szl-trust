@@ -30,13 +30,15 @@ version: "0.3.0"
 date-released: "2026-05-31"
 url: "https://github.com/szl-holdings/szl-trust"
 repository-code: "https://github.com/szl-holdings/szl-trust"
-identifiers:
-  - description: "Ouroboros Thesis v18.0 — research foundation (Zenodo)"
-    type: doi
-    value: "10.5281/zenodo.20434276"
-  - description: "Ouroboros Thesis concept DOI — always-latest"
-    type: doi
-    value: "10.5281/zenodo.24239896"
+references:
+  - type: report
+    title: "SZL Holdings Ouroboros Thesis"
+    authors:
+      - family-names: Lutar
+        given-names: Stephen P.
+        name-suffix: Jr.
+        orcid: "https://orcid.org/0009-0001-0110-4173"
+    doi: 10.5281/zenodo.19944926
 preferred-citation:
   type: article
   title: "The Ouroboros Substrate (v18.0)"
