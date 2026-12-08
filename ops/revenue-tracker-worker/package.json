@@ -13,9 +13,9 @@
     "check": "npm test && npm run build"
   },
   "dependencies": {
-    "jose": "6.2.18"
+    "jose": "6.2.19"
   },
   "devDependencies": {
-    "wrangler": "4.168.0"
+    "wrangler": "4.170.0"
   }
 }
