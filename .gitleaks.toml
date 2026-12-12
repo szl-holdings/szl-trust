@@ -1,23 +1,22 @@
-# Gitleaks baseline for szl-holdings/szl-trust - CTO lap 2026-12-11 (production rail).
-# HONEST SCOPE: ALL default rules are ACTIVE ([extend] useDefault =
-# true; A/B verified on planted secrets). Suppressed matches are
-# adjudicated false positives ONLY, each bound to exact paths /
-# hex-bounded regexes, re-verified by full-history scan = 0 findings.
-# Any NEW finding anywhere FAILS CI. Singular [allowlist] only
-# ([[allowlists]] parses to nothing in gitleaks v8.21.2).
-
-title = "SZL szl-trust gitleaks baseline (default rules active; adjudicated false positives only)"
+# Gitleaks config for SZL Holdings. Extends defaults; allow-lists known false positives.
+# Doctrine v11 LOCKED 749/14/163 locked_at c7c0ba17
+title = "SZL Gitleaks Config"
 
 [extend]
 useDefault = true
 
 [allowlist]
-description = "x402 payment test vectors (signed fixtures for offline verification), their generator, and pinned PUBLIC cosign key fingerprints (LAKE_KEY_SHA256 / GH_KEY_SHA256); never credentials"
-paths = [
-  '''^tests/vectors/x402-payment-context\.v[12]\.json$''',
-  '''^tools/x402_payment_context_vectors\.py$''',
-]
-regexTarget = "match"
+description = "SZL known false-positives"
+# cosign / sigstore PUBLIC keys are safe to commit (public verification material).
 regexes = [
-  '''[A-Z_]+_KEY_SHA256="[0-9a-f]{64}"''',
+  # 2026-12-11: test assertion message (not a credential) flagged by cloudflare-api-key.
+  # Literal from alignment-ledger/test_validate_ledger.py line 80 on the PR-1120
+  # work-in-flight branches; narrow allowlist for that exact false positive only.
+  '''missing_immutable_deployment_and_version''',
+  '''-----BEGIN PUBLIC KEY-----[\s\S]*?-----END PUBLIC KEY-----''',
+]
+paths = [
+  '''cosign\.pub''',
+  '''.*\.pub$''',
+  '''.*cosign.*\.pem$''',
 ]
