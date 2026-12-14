@@ -34,8 +34,8 @@ jobs:
       - name: Verify README is present
         run: test -f README.md
 
-      - name: Verify LICENSE is CC-BY-4.0
-        run: grep -qi "Creative Commons" LICENSE
+      - name: Verify LICENSE is Apache-2.0
+        run: grep -qi "Apache License" LICENSE
 
       - name: Check trust-run directory exists
         run: test -d runs
