@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 """Two-axis x402 commerce truth envelope (pure Python, offline, no authority).
 
 This computes *conditional* cohort conservation bounds from sanitized, supplied
