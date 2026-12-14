@@ -25,7 +25,7 @@ keywords:
   - EU AI Act
   - NIST AI RMF
   - transparency
-license: CC-BY-4.0
+license: Apache-2.0
 version: "0.3.0"
 date-released: "2026-05-31"
 url: "https://github.com/szl-holdings/szl-trust"
