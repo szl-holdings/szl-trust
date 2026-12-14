@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Post-deploy readback for a Worker with no public endpoint. Reads only.
 
 """Prove which commit a routeless Cloudflare Worker is serving, via the API.
