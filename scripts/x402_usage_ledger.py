@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Append-only usage ledger. Recognizes no revenue until a settled record remains settled.
 
 """Idempotent billing-event lifecycle for a proposed read-only SKU.
