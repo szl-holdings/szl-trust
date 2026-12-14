@@ -103,12 +103,12 @@ function baseSnapshot() {
     inputs: INPUTS,
     attribution: {
       creator: "SZL Holdings",
-      license: "CC-BY-4.0",
-      license_url: "https://creativecommons.org/licenses/by/4.0/",
+      license: "Apache-2.0",
+      license_url: "https://www.apache.org/licenses/LICENSE-2.0",
       source_license_url: `https://github.com/szl-holdings/szl-trust/blob/${SOURCE_REVISION}/LICENSE`,
       notice_url: `https://github.com/szl-holdings/szl-trust/blob/${SOURCE_REVISION}/NOTICE`,
       changes: "Manifest metadata and links only; historical source artifacts are not modified or embedded.",
-      trademark_notice: "CC-BY-4.0 does not grant trademark rights or imply endorsement."
+      trademark_notice: "Apache-2.0 does not grant trademark rights or imply endorsement."
     },
     checks: [
       { id: "source_revision_pinned", status: "PASS", observed: SOURCE_REVISION },
