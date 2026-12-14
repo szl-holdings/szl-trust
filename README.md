@@ -16,11 +16,11 @@
 
 > **STATUS — ACTIVE HISTORICAL PROOF REGISTRY.** This repository remains the source-of-record for the published trust run artifacts and their offline verification helpers stored here. The former `docs-site` consolidation target is now an archived mirror whose repository metadata points to [`a11oy-net`](https://github.com/szl-holdings/a11oy-net) as the canonical proof-site source. The public proof surface is [a11oy.net](https://a11oy.net). See [`DEPRECATED.md`](./DEPRECATED.md) for the superseded consolidation history; it is not current deprecation authority for this repository.
 
-**SZL Holdings Public Trust Portal** · Doctrine v11 LOCKED (749 / 14 / 163) · CC-BY-4.0
+**SZL Holdings Public Trust Portal** · Doctrine v11 LOCKED (749 / 14 / 163) · Apache-2.0
 
 [![CI](https://github.com/szl-holdings/szl-trust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/szl-holdings/szl-trust/actions/workflows/ci.yml) [![CodeQL](https://github.com/szl-holdings/szl-trust/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/szl-holdings/szl-trust/actions/workflows/codeql.yml) [![SBOM](https://github.com/szl-holdings/szl-trust/actions/workflows/sbom.yml/badge.svg?branch=main)](https://github.com/szl-holdings/szl-trust/actions/workflows/sbom.yml)
 
-[![Doctrine v11](https://img.shields.io/badge/Doctrine-v11_LOCKED-3b82f6?style=flat-square)](https://github.com/szl-holdings/.github/tree/main/doctrine) [![SLSA](https://img.shields.io/badge/SLSA-L1_honest-eab308?style=flat-square)](https://slsa.dev/spec/v1.0/levels) [![License: CC-BY-4.0](https://img.shields.io/badge/license-CC--BY--4.0-C8B26A?style=flat-square)](./LICENSE)
+[![Doctrine v11](https://img.shields.io/badge/Doctrine-v11_LOCKED-3b82f6?style=flat-square)](https://github.com/szl-holdings/.github/tree/main/doctrine) [![SLSA](https://img.shields.io/badge/SLSA-L1_honest-eab308?style=flat-square)](https://slsa.dev/spec/v1.0/levels) [![License: Apache-2.0](https://img.shields.io/badge/license-CC--BY--4.0-C8B26A?style=flat-square)](./LICENSE)
 
 [![DOI 10.5281/zenodo.20434276 (v18.0)](https://img.shields.io/badge/DOI-zenodo.20434276_v18.0-5b8dee?style=flat-square&logo=doi)](https://doi.org/10.5281/zenodo.20434276) [![DOI Concept (always-latest)](https://zenodo.org/badge/DOI/10.5281/zenodo.19944926.svg)](https://doi.org/10.5281/zenodo.19944926)
 
@@ -113,7 +113,7 @@ See [CITATION.cff](./CITATION.cff). Preferred: [The Ouroboros Substrate (v18.0)]
 
 ## License
 
-[CC-BY-4.0](./LICENSE). Artifacts may be used and redistributed with attribution to SZL Holdings.
+[Apache-2.0](./LICENSE). Artifacts may be used and redistributed with attribution to SZL Holdings.
 Security disclosures: [security@szlholdings.com](mailto:security@szlholdings.com) — see [SECURITY.md](./SECURITY.md).
 
 ---
