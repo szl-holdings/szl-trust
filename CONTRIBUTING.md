@@ -6,8 +6,8 @@ live execution system.
 
 ## License and rights
 
-The repository `LICENSE` is **Creative Commons Attribution 4.0 International
-(CC-BY-4.0)**. Do not describe this repository as proprietary or apply a
+The repository `LICENSE` is **Apache License, Version 2.0
+(Apache-2.0)**. Do not describe this repository as proprietary or apply a
 conflicting contribution grant.
 
 By submitting material, you confirm that you have the right to contribute it
