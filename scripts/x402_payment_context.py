@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 # Offline x402 PAYMENT-CONTEXT validator. Not a payment gateway and not charging.
 
 """Canonical Python validator for Cloudflare Monetization Gateway PAYMENT-CONTEXT.
