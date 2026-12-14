@@ -1,13 +1,21 @@
-NOTICE — Attribution and Trademark Reservation
+NOTICE - Attribution and Trademark Reservation
 
 Copyright (c) 2024-2026 SZL Holdings.
 
-The content of this repository is licensed to you under the Creative
-Commons Attribution 4.0 International License (see the LICENSE file).
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-Trademark reservation: The "SZL Holdings" name, the SZL wordmark, and
-the SZL Holdings brand colors are trademarks of SZL Holdings and are
-not covered by the CC BY 4.0 license. Attribution does not grant a
-trademark license. If you remix or redistribute material from this
-repository, make clear that your derivative work is not produced by
-or endorsed by SZL Holdings.
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Trademark reservation: The "SZL Holdings" name, the SZL wordmark, and the
+SZL Holdings brand colors are trademarks of SZL Holdings and are not
+covered by the Apache License 2.0. Attribution does not grant a trademark
+license. If you redistribute material from this repository, make clear
+that your derivative work is not produced by or endorsed by SZL Holdings.
