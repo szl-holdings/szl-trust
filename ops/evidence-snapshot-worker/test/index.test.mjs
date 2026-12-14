@@ -102,8 +102,8 @@ test("manifest notices distinguish historical public payload from operational pr
   const body = await response.json();
   assert.equal(body.version, "2026-11-03");
   assert.equal(body.attribution.creator, "SZL Holdings");
-  assert.equal(body.attribution.license, "CC-BY-4.0");
-  assert.equal(body.attribution.license_url, "https://creativecommons.org/licenses/by/4.0/");
+  assert.equal(body.attribution.license, "Apache-2.0");
+  assert.equal(body.attribution.license_url, "https://www.apache.org/licenses/LICENSE-2.0");
   for (const [field, file] of [["source_license_url", "LICENSE"], ["notice_url", "NOTICE"]]) {
     assert.equal(body.attribution[field], `https://github.com/szl-holdings/szl-trust/blob/${SOURCE_REVISION}/${file}`);
   }
