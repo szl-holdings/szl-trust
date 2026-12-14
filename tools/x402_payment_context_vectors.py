@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: Apache-2.0
 """Generate the shared PAYMENT-CONTEXT conformance vectors.
 
     python3 tools/x402_payment_context_vectors.py --write   # rewrite the vector file
