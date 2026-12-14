@@ -39,10 +39,10 @@ and is neither a purchase receipt nor evidence of current deployment health,
 operational readiness or payment settlement. Historical health, approval and
 secret-status declarations in the linked artifacts are not current observations.
 
-The response attributes SZL Holdings and links CC-BY-4.0, the revision-pinned
+The response attributes SZL Holdings and links Apache-2.0, the revision-pinned
 repository LICENSE and NOTICE. It identifies the manifest-only transformation;
 historical files remain unchanged. Preserve attribution, applicable notices and
-change disclosures when redistributing. CC-BY-4.0 does not grant trademark rights
+change disclosures when redistributing. Apache-2.0 does not grant trademark rights
 or imply endorsement; public availability does not establish exclusive rights.
 
 `bounds.operation` describes application-state access, not an absence of all
