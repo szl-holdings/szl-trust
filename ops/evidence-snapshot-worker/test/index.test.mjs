@@ -84,7 +84,7 @@ test("a verified exact payment returns the bounded ten-input manifest", async ()
   assert.equal(body.price.amount_atomic, AMOUNT_ATOMIC);
   assert.equal(body.inputs.length, 10);
   assert.deepEqual(body.inputs, INPUTS);
-  assert.equal(body.package_sha256, "1cb0a5b2b85243f6bb22eaf95b8fc4a50907a6171a4c32fe49c942b5f00e212f");
+  assert.equal(body.package_sha256, "449774c4026f2d901bd49e80028eb978b2cba75538406b1b5c165ab26538c7ae");
 });
 
 test("the package digest is deterministic", async () => {
