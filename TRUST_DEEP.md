@@ -1,6 +1,6 @@
 # TRUST_DEEP.md — Investor/Auditor-Grade Trust Architecture
 
-> **Doctrine v11 LOCKED** · szl-trust · CC-BY-4.0
+> **Doctrine v11 LOCKED** · szl-trust · Apache-2.0
 
 This document deepens `verify.sh` into an investor- and auditor-grade story by
 documenting the full inclusion-proof chain, the Rekor-style transparency-log anchor,
