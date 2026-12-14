@@ -32,6 +32,10 @@ A measurable governance operator on the receipt-bus σ-algebra of agentic AI —
 Covenant Proof Standard run artifacts from experiment executions that the run producer flagged
 `mocked:false`, with evidence chains for external auditability.
 
+## Scope and data boundary
+
+This repository is the source-of-record for the published trust run artifacts and the offline verification helpers stored here. The artifacts come from experiment executions flagged `mocked:false` by the run producer. Clinical use, patient data, PHI, and synthetic-only status are UNKNOWN.
+
 ## What this is
 
 **szl-trust** is the public transparency layer of the SZL Holdings governed AI platform.
@@ -49,6 +53,14 @@ External auditors, partners, and regulators can verify every decision without SZ
 ## Quickstart
 
 Receipts are plain JSON, verifiable without any SZL tooling:
+
+## What this is NOT
+
+- `mocked:false` is a producer-set flag; on its own, it does not show how a run was executed.
+- Λ is Conjecture 1 and is advisory, never a "green" signal or a theorem.
+- A copied or archived mirror does not establish current runtime alignment.
+- This repository is not the canonical proof-site source; `a11oy-net` owns the current proof-site source and deployment evidence for `a11oy.net`.
+- `DEPRECATED.md` records superseded consolidation history and is not current deprecation authority for this repository.
 
 ```bash
 git clone https://github.com/szl-holdings/szl-trust
