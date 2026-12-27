@@ -207,6 +207,65 @@ class TruthEnvelopeTests(unittest.TestCase):
         snap["records"][0]["reported_settlement_atomic"] = True
         self.assert_hold(snap, "SETTLEMENT_AMOUNT_OUTSIDE_CAP")
 
+    def test_reused_provider_receipt_is_ambiguous_not_double_counted(self):
+        for phase in ("SETTLEMENT_REPORTED", "REFUNDED"):
+            with self.subTest(phase=phase):
+                snap = batch(records=[
+                    row(1, "SETTLEMENT_REPORTED", amount=30, receipt="a" * 64),
+                    row(2, phase, amount=30, receipt="a" * 64),
+                ], population=2)
+                self.assert_hold(snap, "DUPLICATE_PROVIDER_RECEIPT")
+                cli = subprocess.run(
+                    [sys.executable, "-I", str(ROOT / "scripts" / "x402_truth_envelope.py")],
+                    input=json.dumps(snap).encode(), capture_output=True, timeout=15)
+                self.assertEqual(cli.returncode, 2)
+                self.assertEqual(json.loads(cli.stdout), {"status": "HOLD", "reason": "DUPLICATE_PROVIDER_RECEIPT"})
+                self.assertEqual(cli.stderr, b"")
+
+    def test_placeholder_digests_are_not_admitted(self):
+        for field, length, reason in (
+            ("source_revision", 40, "IMMUTABLE_SOURCE_REQUIRED"),
+            ("source_revision", 64, "IMMUTABLE_SOURCE_REQUIRED"),
+            ("provider_export_sha256", 64, "PROVIDER_EXPORT_DIGEST_REQUIRED"),
+            ("request_hmac_sha256", 64, "OPAQUE_REQUEST_HMAC_REQUIRED"),
+            ("provider_receipt_sha256", 64, "SETTLEMENT_RECEIPT_HASH_REQUIRED"),
+        ):
+            snap = batch()
+            (snap if field in snap else snap["records"][0])[field] = "0" * length
+            with self.subTest(field=field, length=length):
+                self.assert_hold(snap, reason)
+
+    def test_strict_bytes_and_deep_or_huge_json_fail_closed(self):
+        raw = json.dumps(batch())
+        cases = (
+            raw.encode("utf-16"),
+            raw.encode("utf-32"),
+            b'{"nested":' + b"[" * 12000 + b"0" + b"]" * 12000 + b"}",
+            b'{"population_count":' + b"9" * 5000 + b"}",
+        )
+        for data in cases:
+            with self.subTest(size=len(data)):
+                with self.assertRaises(EnvelopeHold):
+                    envelope(data)
+                cli = subprocess.run(
+                    [sys.executable, "-I", str(ROOT / "scripts" / "x402_truth_envelope.py")],
+                    input=data, capture_output=True, timeout=15)
+                self.assertEqual(cli.returncode, 2)
+                self.assertEqual(json.loads(cli.stdout)["status"], "HOLD")
+                self.assertEqual(cli.stderr, b"")
+
+    def test_distinct_receipt_digests_keep_exact_conditional_arithmetic(self):
+        snap = batch(records=[
+            row(1, "SETTLEMENT_REPORTED", amount=30, receipt="a" * 64),
+            row(2, "SETTLEMENT_REPORTED", amount=25, receipt="d" * 64),
+            row(3, "REFUNDED", amount=20, receipt="e" * 64),
+        ], population=3)
+        result = evaluate(snap)
+        self.assertEqual(result["source_reported_settlement_count"], 2)
+        self.assertEqual(result["source_reported_settlement_atomic"], 55)
+        self.assertIsNone(result["financial_revenue_verified_atomic"])
+        self.assertFalse(result["production_qualified"])
+
     def test_no_unbound_settlement_metadata(self):
         snap = batch()
         snap["records"][1]["reported_settlement_atomic"] = 20
@@ -390,7 +449,9 @@ class TruthEnvelopeTests(unittest.TestCase):
                 phase = randomizer.choice(phases)
                 declared = randomizer.randint(0, cap)
                 amount = randomizer.randint(0, declared) if phase in {"SETTLEMENT_REPORTED", "REFUNDED"} else None
-                digest = "a" * 64 if amount is not None else None
+                # Synthetic per-request receipts, not one shared receipt
+                # mistaken for several independent settlement observations.
+                digest = f"{i + 10000:064x}" if amount is not None else None
                 rows.append(row(i + 1, phase, declared, amount, digest))
             with self.subTest(seed=seed):
                 result = evaluate(batch(records=rows, population=n, missing_cap=cap))

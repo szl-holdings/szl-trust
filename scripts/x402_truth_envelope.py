@@ -94,6 +94,18 @@ def _reject_constant(_value):
     raise EnvelopeHold("NONFINITE_JSON")
 
 
+def _bounded_json_int(token):
+    # The schema's largest admitted integer is 10**18. Limit decoding work
+    # independently of the runtime's optional maximum integer digit setting.
+    if len(token.lstrip("-")) > 128:
+        raise EnvelopeHold("INVALID_JSON")
+    return int(token)
+
+
+def _nonzero_digest(value, pattern):
+    return isinstance(value, str) and pattern.fullmatch(value) is not None and bool(value.strip("0"))
+
+
 def _unsigned(value, maximum=MAX_ATOMIC):
     return type(value) is int and 0 <= value <= maximum
 
@@ -155,17 +167,20 @@ def _decode(raw: bytes):
     if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_INPUT_BYTES:
         raise EnvelopeHold("INPUT_BYTE_LIMIT")
     try:
-        decoded = json.loads(raw, object_pairs_hook=_pairs, parse_constant=_reject_constant)
-    except (json.JSONDecodeError, UnicodeError) as exc:
+        decoded = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
+                             parse_constant=_reject_constant, parse_int=_bounded_json_int)
+    except EnvelopeHold:
+        raise
+    except (ValueError, UnicodeError, RecursionError, OverflowError) as exc:
         raise EnvelopeHold("INVALID_JSON") from exc
     if not isinstance(decoded, dict) or set(decoded) != INPUT_KEYS:
         raise EnvelopeHold("UNKNOWN_OR_MISSING_TOP_LEVEL_FIELD")
     if decoded["schema"] != SCHEMA:
         raise EnvelopeHold("UNSUPPORTED_SCHEMA")
-    if not isinstance(decoded["source_revision"], str) or not HEXSHA.fullmatch(decoded["source_revision"]):
+    if not _nonzero_digest(decoded["source_revision"], HEXSHA):
         raise EnvelopeHold("IMMUTABLE_SOURCE_REQUIRED")
     sha = decoded["provider_export_sha256"]
-    if not isinstance(sha, str) or not HEX64.fullmatch(sha):
+    if not _nonzero_digest(sha, HEX64):
         raise EnvelopeHold("PROVIDER_EXPORT_DIGEST_REQUIRED")
     _parse_utc(decoded["observed_at_utc"])
     count = decoded["population_count"]
@@ -191,11 +206,12 @@ def _decode(raw: bytes):
     if count is not None and len(rows) > count:
         raise EnvelopeHold("OBSERVED_EXCEEDS_POPULATION")
     seen = set()
+    seen_provider_receipts = set()
     for item in rows:
         if not isinstance(item, dict) or set(item) != RECORD_KEYS:
             raise EnvelopeHold("UNKNOWN_OR_MISSING_RECORD_FIELD")
         request = item["request_hmac_sha256"]
-        if not isinstance(request, str) or not HEX64.fullmatch(request):
+        if not _nonzero_digest(request, HEX64):
             raise EnvelopeHold("OPAQUE_REQUEST_HMAC_REQUIRED")
         if request in seen:
             raise EnvelopeHold("DUPLICATE_REQUEST")
@@ -211,8 +227,15 @@ def _decode(raw: bytes):
         if phase in SETTLEMENT:
             if not _unsigned(amount) or amount > authorized:
                 raise EnvelopeHold("SETTLEMENT_AMOUNT_OUTSIDE_CAP")
-            if not isinstance(receipt, str) or not HEX64.fullmatch(receipt):
+            if not _nonzero_digest(receipt, HEX64):
                 raise EnvelopeHold("SETTLEMENT_RECEIPT_HASH_REQUIRED")
+            # The v1 input has no allocation proof for a shared receipt.
+            # Reusing its digest on distinct final-state request rows makes
+            # even the conditional gross/count ambiguous. Do not deduplicate,
+            # assign amounts, or claim that either row is a real settlement.
+            if receipt in seen_provider_receipts:
+                raise EnvelopeHold("DUPLICATE_PROVIDER_RECEIPT")
+            seen_provider_receipts.add(receipt)
         elif amount is not None or receipt is not None:
             # A signed receipt would need its own checked verification path,
             # so unrecognized claims must never silently upgrade other phases.
