@@ -60,6 +60,17 @@ Every record contains *exactly* `request_hmac_sha256`, `phase`,
 `SETTLEMENT_REPORTED` and `REFUNDED`; they are forbidden for other phases.
 Amount and cap are nonnegative integer atomic units; no float conversions.
 
+Input is strictly UTF-8 JSON. All-zero source, export, request and receipt
+digests are placeholders, not admissible identity bindings. Each supplied
+provider receipt digest can appear on at most one settlement/refund row in a
+v1 cohort. A repeated digest is `DUPLICATE_PROVIDER_RECEIPT` HOLD before any
+conditional count or amount is returned: the format has no independently
+reviewed per-request allocation for a shared receipt. Reconcile such exports
+outside the tool; never silently divide, deduplicate, or double-count them.
+Even distinct nonzero digests do not authenticate either the provider or the
+underlying event. The CLI reports stable HOLD codes for malformed bytes,
+overlarge integers or parser depth failures without echoing source fields.
+
 Phases: `CHALLENGED`, `AUTHORIZED`, `PRODUCED`,
 `SETTLEMENT_PENDING`, `SETTLEMENT_REPORTED`, `DISPUTED`,
 `REFUNDED`, `FAILED`, `CANCELLED`. The tool does not assert that
