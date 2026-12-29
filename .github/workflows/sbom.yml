@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   sbom:
-    uses: szl-holdings/.github/.github/workflows/reusable-sbom.yml@12fd7665c0b925b636efcbecc68c21483d4fa60a # v1 (.github main)
+    uses: szl-holdings/.github/.github/workflows/reusable-sbom.yml@578a0f711c1a39d3b0140d385375fc41c77d88fa # v1 (.github main)
     with:
       attach-to-release: true
     permissions:
